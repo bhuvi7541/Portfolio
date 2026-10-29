@@ -31,8 +31,6 @@ ROLES = ["Python Developer", "FastAPI Backend Engineer", "Computer Vision Engine
 
 STATS = [
     {"value": 2, "suffix": "+", "label": "Years of experience"},
-    {"value": 9, "suffix": "", "label": "Projects delivered"},
-    {"value": 30, "suffix": "+", "label": "Tools & technologies"},
 ]
 
 FACTS = [
