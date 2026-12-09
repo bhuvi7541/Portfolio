@@ -23,6 +23,7 @@
         <p class="tl__when">{{ e.years }} <span class="badge badge--blue">{{ e.score }}</span></p>
         <h3>{{ e.degree }}</h3>
         <p class="tl__org">{{ e.school }}</p>
+        {% if e.points %}<ul class="bullets">{% for p in e.points %}<li>{{ p }}</li>{% endfor %}</ul>{% endif %}
       </article>
     </li>
     {% endfor %}

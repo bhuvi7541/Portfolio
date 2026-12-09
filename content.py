@@ -67,7 +67,7 @@ SKILLS = [
         ("HTML", "devicon-html5-plain"), ("CSS", "devicon-css3-plain"), ("JavaScript", "devicon-javascript-plain"),
         ("Jinja2", None), ("Bootstrap", "devicon-bootstrap-plain")]},
     {"group": "Tools & Deployment", "items": [
-        ("Git", "devicon-git-plain"), ("Linux", "devicon-linux-plain"), ("Nginx", "devicon-nginx-original"),
+        ("Git", "devicon-git-plain"), ("Docker", "devicon-docker-plain"), ("GitHub Actions", "devicon-githubactions-plain"), ("Linux", "devicon-linux-plain"), ("Nginx", "devicon-nginx-original"),
         ("systemd", None), ("VS Code", "devicon-vscode-plain"), ("Claude", None), ("Cursor", None), ("GitHub Copilot", "devicon-github-original")]},
 ]
 
@@ -109,7 +109,13 @@ EXPERIENCE = [
 
 EDUCATION = [
     {"degree": "M.Sc. Information Technology", "school": "Fatima College (Autonomous), Madurai",
-     "years": "2021 — 2023", "score": "CGPA 8.5"},
+     "years": "2021 — 2023", "score": "CGPA 8.5",
+     "points": [
+         "Served as IT Department Secretary: managed students and coordinated department activities.",
+         "Organized events, seminars and intercollegiate programmes.",
+         "Conducted games, both technical and non-technical.",
+         "Secured 8.5 CGPA: first class with distinction.",
+     ]},
     {"degree": "B.Sc. Information Technology", "school": "Fatima College (Autonomous), Madurai",
      "years": "2018 — 2021", "score": "CGPA 7.9"},
 ]
