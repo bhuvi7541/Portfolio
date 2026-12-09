@@ -117,7 +117,14 @@ EDUCATION = [
          "Secured 8.5 CGPA: first class with distinction.",
      ]},
     {"degree": "B.Sc. Information Technology", "school": "Fatima College (Autonomous), Madurai",
-     "years": "2018 — 2021", "score": "CGPA 7.9"},
+     "years": "2018 — 2021", "score": "CGPA 7.9",
+     "points": [
+         "Secured 7.9 CGPA: first class with distinction.",
+         "Member of the Rotary Club.",
+         "Attended a 3-day camp organized by Rotary Club of Madurai South.",
+         "Participated in events organized by the Rotary Club.",
+         "Visited rural villages as a Rotary member.",
+     ]},
 ]
 
 # Projects with real screenshots are shown large ("featured"); the rest as cards.
