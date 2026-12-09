@@ -163,4 +163,22 @@
       }
     })
   );
+
+  /* ---------- cursor spotlight on cards ---------- */
+  if (!reduced && matchMedia("(hover: hover)").matches) {
+    $$(".card__btn, .tile").forEach((el) =>
+      el.addEventListener("pointermove", (e) => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+        el.style.setProperty("--my", `${e.clientY - r.top}px`);
+      })
+    );
+  }
+
+  /* ---------- back to top ---------- */
+  const totop = $("#totop");
+  if (totop) {
+    addEventListener("scroll", () => totop.classList.toggle("is-on", scrollY > 700), { passive: true });
+    totop.addEventListener("click", () => scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" }));
+  }
 })();
