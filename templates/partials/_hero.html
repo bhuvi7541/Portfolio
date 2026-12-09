@@ -1,7 +1,9 @@
 {% from "partials/_macros.html" import icon %}
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero__bg" aria-hidden="true" style="background-image: url('{{ static('img/cover.jpg') }}')"></div>
+  <div class="reactor" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="hero__inner container">
+    <p class="hero__status reveal"><span class="pulse" aria-hidden="true"></span> Zone 01 / 06 · Arc Gate</p>
     <h1 class="hero__title reveal" id="hero-title">
       Hi, I'm <span class="hero__name grad">{{ profile.name }}</span>
     </h1>

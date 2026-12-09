@@ -6,6 +6,15 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* ---------- boot screen (once per session) ---------- */
+  const boot = $("#boot");
+  if (boot) {
+    let seen = false;
+    try { seen = sessionStorage.getItem("booted") === "1"; sessionStorage.setItem("booted", "1"); } catch (e) {}
+    if (seen || reduced) boot.remove();
+    else setTimeout(() => { boot.classList.add("is-done"); setTimeout(() => boot.remove(), 700); }, 1500);
+  }
+
   /* ---------- theme (dark by default) ---------- */
   const root = document.documentElement;
   $("#themebtn")?.addEventListener("click", () => {
@@ -72,7 +81,8 @@
       const t0 = performance.now();
       const step = (t) => {
         const p = Math.min(1, (t - t0) / 1400);
-        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+        const v = target * (1 - Math.pow(1 - p, 3));
+        el.textContent = Number.isInteger(target) ? Math.round(v) : v.toFixed(1);
         if (p < 1) requestAnimationFrame(step);
       };
       requestAnimationFrame(step);
@@ -111,6 +121,23 @@
       tiles.forEach((tile) => {
         tile.classList.toggle("is-hidden", g !== "*" && tile.dataset.group !== g);
         tile.classList.add("is-in");
+      });
+    })
+  );
+
+  /* ---------- project filter tabs ---------- */
+  const ptabs = $$(".ptab");
+  const pcards = $$(".card[data-pgroup]");
+  ptabs.forEach((tab) =>
+    tab.addEventListener("click", () => {
+      const g = tab.dataset.pgroup;
+      ptabs.forEach((t) => {
+        t.classList.toggle("is-on", t === tab);
+        t.setAttribute("aria-selected", t === tab);
+      });
+      pcards.forEach((c) => {
+        c.classList.toggle("is-hidden", g !== "*" && c.dataset.pgroup !== g);
+        c.classList.add("is-in");
       });
     })
   );

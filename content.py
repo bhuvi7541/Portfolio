@@ -16,7 +16,7 @@ PROFILE = {
         "PostgreSQL reporting."
     ),
     "summary": [
-        "I'm a Python developer with 2+ years of experience building backend applications, "
+        "I'm a Python developer with 2.5+ years of experience building backend applications, "
         "REST APIs, real-time dashboards and computer vision solutions at COS Artificial "
         "Intelligence in Madurai.",
         "My work spans real-time traffic monitoring, vehicle detection and classification (ATCC), "
@@ -30,11 +30,11 @@ PROFILE = {
 ROLES = ["Python Developer", "FastAPI Backend Engineer", "Computer Vision Engineer"]
 
 STATS = [
-    {"value": 2, "suffix": "+", "label": "Years of experience"},
+    {"value": 2.5, "suffix": "+", "label": "Years of experience"},
 ]
 
 FACTS = [
-    ("Experience", "2+ years"),
+    ("Experience", "2.5+ years"),
     ("Currently", "COS Artificial Intelligence"),
     ("Based in", "Madurai, India"),
     ("Education", "M.Sc. IT · CGPA 8.5"),
@@ -118,6 +118,8 @@ EDUCATION = [
 PROJECTS = [
     {
         "slug": "atms",
+        "group": "Traffic",
+        "highlight": "Ten Excel reports, e-challan workflow and corridor-wide MQTT publishing",
         "name": "ATMS-2023 — Central Control Dashboard",
         "tagline": "Advanced Traffic Management System",
         "in_progress": False,
@@ -137,6 +139,8 @@ PROJECTS = [
     },
     {
         "slug": "sesha-safe",
+        "group": "Traffic",
+        "highlight": "18-class vehicle detection on Jetson Orin with DeepStream and TensorRT",
         "name": "Sesha Safe — AI Traffic Enforcement",
         "tagline": "Roadside AI Kits + Cloud Dashboard",
         "in_progress": False,
@@ -156,6 +160,8 @@ PROJECTS = [
     },
     {
         "slug": "gate-i",
+        "group": "Tools & Access",
+        "highlight": "Entry/exit trip pairing into turnaround time, with nine browser test suites",
         "name": "GATE-I — AI Access Control",
         "tagline": "Plant Gate Monitoring with ANPR",
         "in_progress": False,
@@ -173,6 +179,8 @@ PROJECTS = [
     },
     {
         "slug": "toll-sync",
+        "group": "Audit",
+        "highlight": "Per-camera line and ROI mapping with AI-vs-system class audit",
         "name": "Toll Sync",
         "tagline": "Toll Automation & Traffic Analytics",
         "in_progress": False,
@@ -187,6 +195,8 @@ PROJECTS = [
     },
     {
         "slug": "rvtl",
+        "group": "Traffic",
+        "highlight": "98.5–99% counting accuracy on RHS and 96% on the busier LHS",
         "name": "RVTL — Rajkot Vadinar Toll Way",
         "tagline": "AI Traffic Counting for Toll-Evasion Recovery",
         "in_progress": False,
@@ -206,6 +216,8 @@ PROJECTS = [
     },
     {
         "slug": "movable-atcc",
+        "group": "Traffic",
+        "highlight": "Counts offline on the kit and syncs to the cloud when connectivity returns",
         "name": "Movable ATCC",
         "tagline": "Portable Traffic Counting & Classification",
         "in_progress": False,
@@ -222,6 +234,8 @@ PROJECTS = [
     },
     {
         "slug": "video-converter",
+        "group": "Tools & Access",
+        "highlight": "Converts whole folders with consistent encoding settings, downloadable as ZIP",
         "name": "Video Converter Tool",
         "tagline": "Batch Video Conversion & Compression",
         "in_progress": False,
@@ -238,6 +252,8 @@ PROJECTS = [
     },
     {
         "slug": "sesha-audit",
+        "group": "Audit",
+        "highlight": "AI detections and RFID transactions side by side to expose mismatches",
         "name": "Sesha Plus Audit",
         "tagline": "AI vs RFID Toll Audit Dashboard",
         "in_progress": False,
@@ -253,6 +269,8 @@ PROJECTS = [
     },
     {
         "slug": "mlff-audit",
+        "group": "Audit",
+        "highlight": "Last-4-digit plate matching recovers pairs the first pass missed",
         "name": "MLFF Audit Dashboard",
         "tagline": "TCMS vs RFID vs ATCC / ANPR Reconciliation",
         "in_progress": False,
@@ -279,7 +297,11 @@ NAV = [
 
 
 def context():
+    stats = [dict(x) for x in STATS]
+    stats.append({"value": len(PROJECTS), "suffix": "", "label": "Systems shipped"})
+    stats.append({"value": sum(len(g["items"]) for g in SKILLS), "suffix": "+", "label": "Tools & technologies"})
+    groups = list(dict.fromkeys(p["group"] for p in PROJECTS))
     return {
-        "profile": PROFILE, "roles": ROLES, "stats": STATS, "facts": FACTS, "showcase": SHOWCASE,
+        "profile": PROFILE, "roles": ROLES, "stats": stats, "project_groups": groups, "facts": FACTS, "showcase": SHOWCASE,
         "skills": SKILLS, "experience": EXPERIENCE, "education": EDUCATION, "nav": NAV, "projects": PROJECTS,
     }

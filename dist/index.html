@@ -5,13 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bhuvaneshwari M — Python Developer</title>
   <meta name="description" content="Bhuvaneshwari M, Python Developer in Madurai, Tamil Nadu. I build backend systems, REST APIs and real-time dashboards for traffic and toll management — from DeepStream and YOLOv8 detection pipelines to FastAPI services and PostgreSQL reporting.">
-  <meta name="theme-color" content="#07080b">
+  <meta name="theme-color" content="#020711">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Bhuvaneshwari M — Python Developer">
   <meta property="og:title" content="Bhuvaneshwari M — Python Developer">
   <meta property="og:description" content="I build backend systems, REST APIs and real-time dashboards for traffic and toll management — from DeepStream and YOLOv8 detection pipelines to FastAPI services and PostgreSQL reporting.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2310b981'/><text x='16' y='21.5' font-family='Arial' font-weight='700' font-size='14' fill='%2307080b' text-anchor='middle'>BM</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Orbitron:wght@500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css">
   <link rel="stylesheet" href="static/css/style.css">
   <script>
@@ -20,6 +23,7 @@
   </script>
 </head>
 <body id="top">
+  <div class="boot" id="boot" aria-hidden="true"><div class="boot__core"><i></i><i></i><i></i><b></b></div><p class="boot__name">B·M</p><div class="boot__bar"><span></span></div><p class="boot__msg">&gt; LOADING PORTFOLIO</p></div>
   <a class="skip" href="#main">Skip to content</a>
   
 <header class="header">
@@ -62,7 +66,9 @@
   
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero__bg" aria-hidden="true" style="background-image: url('static/img/cover.jpg')"></div>
+  <div class="reactor" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="hero__inner container">
+    <p class="hero__status reveal"><span class="pulse" aria-hidden="true"></span> Zone 01 / 06 · Arc Gate</p>
     <h1 class="hero__title reveal" id="hero-title">
       Hi, I'm <span class="hero__name grad">Bhuvaneshwari M</span>
     </h1>
@@ -93,8 +99,18 @@
     <ul class="stats reveal">
       
       <li>
-        <b><span data-count="2">2</span>+</b>
+        <b><span data-count="2.5">2.5</span>+</b>
         <span>Years of experience</span>
+      </li>
+      
+      <li>
+        <b><span data-count="9">9</span></b>
+        <span>Systems shipped</span>
+      </li>
+      
+      <li>
+        <b><span data-count="34">34</span>+</b>
+        <span>Tools &amp; technologies</span>
       </li>
       
     </ul>
@@ -221,12 +237,12 @@
 </header>
   <div class="about">
     <div class="about__text reveal">
-      <p>I&#39;m a Python developer with 2+ years of experience building backend applications, REST APIs, real-time dashboards and computer vision solutions at COS Artificial Intelligence in Madurai.</p><p>My work spans real-time traffic monitoring, vehicle detection and classification (ATCC), ANPR data analysis, MQTT-based communication and video management systems — and the Linux deployment that keeps them running, with Nginx and systemd.</p>
+      <p>I&#39;m a Python developer with 2.5+ years of experience building backend applications, REST APIs, real-time dashboards and computer vision solutions at COS Artificial Intelligence in Madurai.</p><p>My work spans real-time traffic monitoring, vehicle detection and classification (ATCC), ANPR data analysis, MQTT-based communication and video management systems — and the Linux deployment that keeps them running, with Nginx and systemd.</p>
       <p class="about__seek">Open to Python Backend Development and Computer Vision Engineering roles.</p>
     </div>
     <dl class="facts reveal">
       
-      <div><dt>Experience</dt><dd>2+ years</dd></div>
+      <div><dt>Experience</dt><dd>2.5+ years</dd></div>
       
       <div><dt>Currently</dt><dd>COS Artificial Intelligence</dd></div>
       
@@ -543,13 +559,18 @@
 <section class="section container" id="projects">
   <header class="sec-head reveal">
   <p class="sec-head__label">Projects</p>
-  
+  <h2 class="sec-head__title">Systems I&#39;ve shipped.</h2>
   <p class="sec-head__sub">Dashboards and vision systems for toll plazas, highways and plant gates — built at COS Artificial Intelligence. Open any card for details and screenshots.</p>
 </header>
 
+  <div class="tabs reveal" role="tablist" aria-label="Filter projects">
+    <button class="ptab is-on" role="tab" aria-selected="true" data-pgroup="*">All</button>
+    <button class="ptab" role="tab" aria-selected="false" data-pgroup="Traffic">Traffic</button><button class="ptab" role="tab" aria-selected="false" data-pgroup="Tools &amp; Access">Tools &amp; Access</button><button class="ptab" role="tab" aria-selected="false" data-pgroup="Audit">Audit</button>
+  </div>
+
   <ul class="grid">
     
-    <li class="card reveal" style="--d: 0ms">
+    <li class="card reveal" data-pgroup="Traffic" style="--d: 0ms">
       <button class="card__btn" data-open="dlg-atms" aria-haspopup="dialog">
         <div class="card__media">
           
@@ -562,6 +583,7 @@
         <div class="card__body">
           <h3>ATMS-2023 — Central Control Dashboard</h3>
           <p class="card__tag">Advanced Traffic Management System</p>
+          <p class="card__hl">Ten Excel reports, e-challan workflow and corridor-wide MQTT publishing</p>
           <ul class="chips">
             <li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>SQLAlchemy</li>
             <li class="chips__more">+6</li>
@@ -572,7 +594,7 @@
       </button>
     </li>
     
-    <li class="card reveal" style="--d: 70ms">
+    <li class="card reveal" data-pgroup="Traffic" style="--d: 70ms">
       <button class="card__btn" data-open="dlg-sesha-safe" aria-haspopup="dialog">
         <div class="card__media">
           
@@ -585,6 +607,7 @@
         <div class="card__body">
           <h3>Sesha Safe — AI Traffic Enforcement</h3>
           <p class="card__tag">Roadside AI Kits + Cloud Dashboard</p>
+          <p class="card__hl">18-class vehicle detection on Jetson Orin with DeepStream and TensorRT</p>
           <ul class="chips">
             <li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>Redis</li>
             <li class="chips__more">+6</li>
@@ -595,7 +618,7 @@
       </button>
     </li>
     
-    <li class="card reveal" style="--d: 140ms">
+    <li class="card reveal" data-pgroup="Tools &amp; Access" style="--d: 140ms">
       <button class="card__btn" data-open="dlg-gate-i" aria-haspopup="dialog">
         <div class="card__media">
           
@@ -608,6 +631,7 @@
         <div class="card__body">
           <h3>GATE-I — AI Access Control</h3>
           <p class="card__tag">Plant Gate Monitoring with ANPR</p>
+          <p class="card__hl">Entry/exit trip pairing into turnaround time, with nine browser test suites</p>
           <ul class="chips">
             <li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>SQLAlchemy</li>
             <li class="chips__more">+5</li>
@@ -618,7 +642,7 @@
       </button>
     </li>
     
-    <li class="card reveal" style="--d: 0ms">
+    <li class="card reveal" data-pgroup="Audit" style="--d: 0ms">
       <button class="card__btn" data-open="dlg-toll-sync" aria-haspopup="dialog">
         <div class="card__media">
           
@@ -631,6 +655,7 @@
         <div class="card__body">
           <h3>Toll Sync</h3>
           <p class="card__tag">Toll Automation &amp; Traffic Analytics</p>
+          <p class="card__hl">Per-camera line and ROI mapping with AI-vs-system class audit</p>
           <ul class="chips">
             <li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>DeepStream</li>
             <li class="chips__more">+3</li>
@@ -641,7 +666,7 @@
       </button>
     </li>
     
-    <li class="card reveal" style="--d: 70ms">
+    <li class="card reveal" data-pgroup="Traffic" style="--d: 70ms">
       <button class="card__btn" data-open="dlg-rvtl" aria-haspopup="dialog">
         <div class="card__media">
           
@@ -654,6 +679,7 @@
         <div class="card__body">
           <h3>RVTL — Rajkot Vadinar Toll Way</h3>
           <p class="card__tag">AI Traffic Counting for Toll-Evasion Recovery</p>
+          <p class="card__hl">98.5–99% counting accuracy on RHS and 96% on the busier LHS</p>
           <ul class="chips">
             <li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>YOLOv8</li>
             <li class="chips__more">+5</li>
@@ -664,7 +690,7 @@
       </button>
     </li>
     
-    <li class="card reveal" style="--d: 140ms">
+    <li class="card reveal" data-pgroup="Traffic" style="--d: 140ms">
       <button class="card__btn" data-open="dlg-movable-atcc" aria-haspopup="dialog">
         <div class="card__media">
           
@@ -677,6 +703,7 @@
         <div class="card__body">
           <h3>Movable ATCC</h3>
           <p class="card__tag">Portable Traffic Counting &amp; Classification</p>
+          <p class="card__hl">Counts offline on the kit and syncs to the cloud when connectivity returns</p>
           <ul class="chips">
             <li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>DeepStream</li>
             <li class="chips__more">+2</li>
@@ -687,7 +714,7 @@
       </button>
     </li>
     
-    <li class="card reveal" style="--d: 0ms">
+    <li class="card reveal" data-pgroup="Tools &amp; Access" style="--d: 0ms">
       <button class="card__btn" data-open="dlg-video-converter" aria-haspopup="dialog">
         <div class="card__media">
           
@@ -700,6 +727,7 @@
         <div class="card__body">
           <h3>Video Converter Tool</h3>
           <p class="card__tag">Batch Video Conversion &amp; Compression</p>
+          <p class="card__hl">Converts whole folders with consistent encoding settings, downloadable as ZIP</p>
           <ul class="chips">
             <li>Python</li><li>FastAPI</li><li>FFmpeg</li><li>MySQL</li>
             <li class="chips__more">+1</li>
@@ -710,7 +738,7 @@
       </button>
     </li>
     
-    <li class="card reveal" style="--d: 70ms">
+    <li class="card reveal" data-pgroup="Audit" style="--d: 70ms">
       <button class="card__btn" data-open="dlg-sesha-audit" aria-haspopup="dialog">
         <div class="card__media">
           
@@ -723,6 +751,7 @@
         <div class="card__body">
           <h3>Sesha Plus Audit</h3>
           <p class="card__tag">AI vs RFID Toll Audit Dashboard</p>
+          <p class="card__hl">AI detections and RFID transactions side by side to expose mismatches</p>
           <ul class="chips">
             <li>Python</li><li>FastAPI</li><li>PostgreSQL</li>
             
@@ -733,7 +762,7 @@
       </button>
     </li>
     
-    <li class="card reveal" style="--d: 140ms">
+    <li class="card reveal" data-pgroup="Audit" style="--d: 140ms">
       <button class="card__btn" data-open="dlg-mlff-audit" aria-haspopup="dialog">
         <div class="card__media">
           
@@ -746,6 +775,7 @@
         <div class="card__body">
           <h3>MLFF Audit Dashboard</h3>
           <p class="card__tag">TCMS vs RFID vs ATCC / ANPR Reconciliation</p>
+          <p class="card__hl">Last-4-digit plate matching recovers pairs the first pass missed</p>
           <ul class="chips">
             <li>Python</li><li>FastAPI</li><li>Pandas</li><li>openpyxl</li>
             

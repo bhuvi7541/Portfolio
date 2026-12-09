@@ -1,11 +1,16 @@
 {% from "partials/_macros.html" import section_head, icon %}
 {% set fallback_icons = {"movable-atcc": "camera", "video-converter": "video", "mlff-audit": "audit"} %}
 <section class="section container" id="projects">
-  {{ section_head("Projects", None, "Dashboards and vision systems for toll plazas, highways and plant gates — built at COS Artificial Intelligence. Open any card for details and screenshots.") }}
+  {{ section_head("Projects", "Systems I've shipped.", "Dashboards and vision systems for toll plazas, highways and plant gates — built at COS Artificial Intelligence. Open any card for details and screenshots.") }}
+
+  <div class="tabs reveal" role="tablist" aria-label="Filter projects">
+    <button class="ptab is-on" role="tab" aria-selected="true" data-pgroup="*">All</button>
+    {% for g in project_groups %}<button class="ptab" role="tab" aria-selected="false" data-pgroup="{{ g }}">{{ g }}</button>{% endfor %}
+  </div>
 
   <ul class="grid">
     {% for p in projects %}
-    <li class="card reveal" style="--d: {{ (loop.index0 % 3) * 70 }}ms">
+    <li class="card reveal" data-pgroup="{{ p.group }}" style="--d: {{ (loop.index0 % 3) * 70 }}ms">
       <button class="card__btn" data-open="dlg-{{ p.slug }}" aria-haspopup="dialog">
         <div class="card__media">
           {% if p.images %}
@@ -19,6 +24,7 @@
         <div class="card__body">
           <h3>{{ p.name }}</h3>
           <p class="card__tag">{{ p.tagline }}</p>
+          <p class="card__hl">{{ p.highlight }}</p>
           <ul class="chips">
             {% for t in p.stack[:4] %}<li>{{ t }}</li>{% endfor %}
             {% if p.stack|length > 4 %}<li class="chips__more">+{{ p.stack|length - 4 }}</li>{% endif %}
