@@ -68,7 +68,7 @@
   <div class="hero__bg" aria-hidden="true" style="background-image: url('static/img/cover.jpg')"></div>
   <div class="reactor" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="hero__inner container">
-    <p class="hero__status reveal"><span class="pulse" aria-hidden="true"></span> Zone 01 / 06 · Arc Gate</p>
+    <p class="hero__status reveal"><span class="pulse" aria-hidden="true"></span> Chapter 01 / 06 · Intro</p>
     <h1 class="hero__title reveal" id="hero-title">
       Hi, I'm <span class="hero__name grad">Bhuvaneshwari M</span>
     </h1>
@@ -83,6 +83,7 @@
       <a class="btn btn--primary" href="#projects">View projects <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14 M13 6l6 6-6 6"/></svg>
 </a>
       <a class="btn btn--glass" href="#contact">Get in touch</a>
+      <button class="btn btn--tour" type="button" data-tour aria-live="polite"><span data-tour-label>Start the tour</span></button>
     </div>
 
     <ul class="socials reveal" aria-label="Contact links">
@@ -1330,6 +1331,18 @@
     <a class="footer__top" href="#top">Back to top ↑</a>
   </div>
 </footer>
+  <nav class="rail" id="rail" aria-label="Page chapters">
+    <a href="#top" data-zone="top"><span>Intro</span></a>
+    <a href="#about" data-zone="about"><span>About</span></a>
+    <a href="#skills" data-zone="skills"><span>Skills</span></a>
+    <a href="#experience" data-zone="experience"><span>Journey</span></a>
+    <a href="#projects" data-zone="projects"><span>Projects</span></a>
+    <a href="#contact" data-zone="contact"><span>Contact</span></a>
+  </nav>
+  <aside class="guide" id="guide" aria-live="off">
+    <span class="guide__core" aria-hidden="true"><i></i><b></b></span>
+    <p class="guide__text"><small>GUIDE</small><span id="guide-text"></span><em class="caret" aria-hidden="true"></em></p>
+  </aside>
   <button class="totop" id="totop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14 M13 6l6 6-6 6"/></svg></button>
   <script src="static/js/main.js" defer></script>
 </body>

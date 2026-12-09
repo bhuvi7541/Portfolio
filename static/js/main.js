@@ -208,4 +208,127 @@
     addEventListener("scroll", () => totop.classList.toggle("is-on", scrollY > 700), { passive: true });
     totop.addEventListener("click", () => scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" }));
   }
+
+  /* ---------- motion layer ---------- */
+  root.classList.add("js-ready");
+  const clamp = (n, a = 0, b = 1) => Math.min(b, Math.max(a, n));
+  const tlEl = $(".timeline");
+  const tlItems = $$(".tl");
+  let ticking = false;
+  const frame = () => {
+    ticking = false;
+    root.style.setProperty("--sp", clamp(scrollY / innerHeight).toFixed(3));
+    if (tlEl) {
+      const r = tlEl.getBoundingClientRect();
+      tlEl.style.setProperty("--tl", clamp((innerHeight * 0.65 - r.top) / r.height).toFixed(3));
+      tlItems.forEach((li) => li.classList.toggle("is-lit", li.getBoundingClientRect().top < innerHeight * 0.65));
+    }
+  };
+  if (!reduced) {
+    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
+    addEventListener("resize", frame);
+  }
+  frame();
+
+  /* ---------- text decode on headings ---------- */
+  const GLYPHS = "01<>/\\_[]{}#*+=-";
+  const decode = (el) => {
+    if (reduced || el.dataset.decoded) return;
+    el.dataset.decoded = "1";
+    const text = el.textContent;
+    el.setAttribute("aria-label", text);
+    el.classList.add("is-decoding");
+    const t0 = performance.now(), dur = 850;
+    const step = (t) => {
+      const p = clamp((t - t0) / dur);
+      const keep = Math.floor(text.length * p);
+      el.textContent = text.split("").map((ch, k) => (k < keep || ch === " " ? ch : GLYPHS[(Math.random() * GLYPHS.length) | 0])).join("");
+      if (p < 1) requestAnimationFrame(step);
+      else { el.textContent = text; el.classList.remove("is-decoding"); }
+    };
+    requestAnimationFrame(step);
+  };
+  const headObs = new IntersectionObserver(
+    (entries) => entries.forEach((e) => { if (e.isIntersecting) { decode(e.target); headObs.unobserve(e.target); } }),
+    { threshold: 0.6 }
+  );
+  $$(".sec-head__title").forEach((el) => headObs.observe(el));
+
+  /* ---------- zone rail + guide + tour ---------- */
+  const zones = [
+    { id: "top", el: $(".hero"), say: "Systems online. Scroll down and I'll walk you through the work." },
+    { id: "about", el: $("#about"), say: "Chapter 02. Who's behind the code." },
+    { id: "skills", el: $("#skills"), say: "Chapter 03. The tools in the toolbox." },
+    { id: "experience", el: $("#experience"), say: "Chapter 04. The path that led here." },
+    { id: "projects", el: $("#projects"), say: "Chapter 05. Real systems. Open any card." },
+    { id: "contact", el: $("#contact"), say: "Chapter 06. Tour complete. Say hello." },
+  ].filter((z) => z.el);
+  const railLinks = $$(".rail a");
+  const guide = $("#guide");
+  const guideText = $("#guide-text");
+  let typeTimer = 0, current = "";
+  const say = (msg) => {
+    if (!guide || !guideText) return;
+    clearInterval(typeTimer);
+    guide.classList.add("is-on");
+    if (reduced) { guideText.textContent = msg; return; }
+    let n = 0;
+    guideText.textContent = "";
+    typeTimer = setInterval(() => {
+      guideText.textContent = msg.slice(0, ++n);
+      if (n >= msg.length) clearInterval(typeTimer);
+    }, 22);
+  };
+  const setZone = (id) => {
+    if (id === current) return;
+    current = id;
+    railLinks.forEach((a) => a.classList.toggle("is-active", a.dataset.zone === id));
+    const z = zones.find((x) => x.id === id);
+    if (z) say(z.say);
+  };
+  const zoneObs = new IntersectionObserver(
+    (entries) => entries.forEach((e) => { if (e.isIntersecting) setZone(zones.find((z) => z.el === e.target).id); }),
+    { rootMargin: "-45% 0px -50% 0px" }
+  );
+  zones.forEach((z) => zoneObs.observe(z.el));
+  setTimeout(() => { if (!current) setZone("top"); }, boot ? 2400 : 600);
+
+  const goTo = (z) => (z.id === "top" ? scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" }) : z.el.scrollIntoView({ behavior: reduced ? "auto" : "smooth" }));
+  const tourBtn = $("[data-tour]");
+  const tourLabel = $("[data-tour-label]");
+  let tourStep = -1, tourTimer = 0;
+  const stopTour = () => {
+    if (tourStep < 0) return;
+    clearTimeout(tourTimer);
+    tourStep = -1;
+    tourBtn?.classList.remove("is-running");
+    if (tourLabel) tourLabel.textContent = "Start the tour";
+    ["wheel", "touchstart", "keydown"].forEach((ev) => removeEventListener(ev, stopTour));
+  };
+  const nextStop = () => {
+    tourStep += 1;
+    if (tourStep >= zones.length) { stopTour(); return; }
+    goTo(zones[tourStep]);
+    tourTimer = setTimeout(nextStop, 3800);
+  };
+  tourBtn?.addEventListener("click", () => {
+    if (tourStep >= 0) { stopTour(); return; }
+    tourStep = 0;
+    tourBtn.classList.add("is-running");
+    if (tourLabel) tourLabel.textContent = "Stop the tour";
+    ["wheel", "touchstart", "keydown"].forEach((ev) => addEventListener(ev, stopTour, { passive: true }));
+    nextStop();
+  });
+
+  /* ---------- 3D tilt on project cards ---------- */
+  if (!reduced && matchMedia("(hover: hover)").matches) {
+    $$(".card__btn").forEach((el) => {
+      el.addEventListener("pointermove", (e) => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty("--ry", `${((e.clientX - r.left) / r.width - 0.5) * 8}deg`);
+        el.style.setProperty("--rx", `${-((e.clientY - r.top) / r.height - 0.5) * 8}deg`);
+      });
+      el.addEventListener("pointerleave", () => { el.style.setProperty("--rx", "0deg"); el.style.setProperty("--ry", "0deg"); });
+    });
+  }
 })();
